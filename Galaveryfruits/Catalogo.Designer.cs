@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Catalogo));
-            button1 = new Button();
+            btnRegresar = new Button();
             pictureBox1 = new PictureBox();
             pictureBox2 = new PictureBox();
             pictureBox3 = new PictureBox();
@@ -57,16 +57,17 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
             SuspendLayout();
             // 
-            // button1
+            // btnRegresar
             // 
-            button1.BackColor = SystemColors.ButtonHighlight;
-            button1.Location = new Point(65, 72);
-            button1.Margin = new Padding(3, 4, 3, 4);
-            button1.Name = "button1";
-            button1.Size = new Size(761, 59);
-            button1.TabIndex = 0;
-            button1.Text = "Regresar";
-            button1.UseVisualStyleBackColor = false;
+            btnRegresar.BackColor = SystemColors.ButtonHighlight;
+            btnRegresar.Location = new Point(65, 71);
+            btnRegresar.Margin = new Padding(3, 4, 3, 4);
+            btnRegresar.Name = "btnRegresar";
+            btnRegresar.Size = new Size(761, 59);
+            btnRegresar.TabIndex = 0;
+            btnRegresar.Text = "Regresar";
+            btnRegresar.UseVisualStyleBackColor = false;
+            btnRegresar.Click += btnRegresar_Click;
             // 
             // pictureBox1
             // 
@@ -198,9 +199,9 @@
             lblPRECIO.BackColor = Color.White;
             lblPRECIO.Location = new Point(78, 374);
             lblPRECIO.Name = "lblPRECIO";
-            lblPRECIO.Size = new Size(139, 20);
+            lblPRECIO.Size = new Size(147, 20);
             lblPRECIO.TabIndex = 13;
-            lblPRECIO.Text = "PRECIO:  s/6 el KILO";
+            lblPRECIO.Text = "PRECIO:  s/28 el KILO";
             // 
             // label1
             // 
@@ -218,9 +219,9 @@
             label2.BackColor = Color.White;
             label2.Location = new Point(691, 374);
             label2.Name = "label2";
-            label2.Size = new Size(139, 20);
+            label2.Size = new Size(158, 20);
             label2.TabIndex = 15;
-            label2.Text = "PRECIO:  s/4 el KILO";
+            label2.Text = "PRECIO:  s/5.90 el KILO";
             // 
             // label3
             // 
@@ -238,9 +239,9 @@
             label4.BackColor = Color.White;
             label4.Location = new Point(385, 601);
             label4.Name = "label4";
-            label4.Size = new Size(139, 20);
+            label4.Size = new Size(158, 20);
             label4.TabIndex = 17;
-            label4.Text = "PRECIO:  s/2 el KILO";
+            label4.Text = "PRECIO:  s/5.80 el KILO";
             // 
             // label5
             // 
@@ -248,9 +249,9 @@
             label5.BackColor = Color.White;
             label5.Location = new Point(679, 601);
             label5.Name = "label5";
-            label5.Size = new Size(147, 20);
+            label5.Size = new Size(139, 20);
             label5.TabIndex = 18;
-            label5.Text = "PRECIO:  s/11 el KILO";
+            label5.Text = "PRECIO:  s/5 el KILO";
             // 
             // label6
             // 
@@ -261,7 +262,6 @@
             label6.Size = new Size(786, 24);
             label6.TabIndex = 19;
             label6.Text = "LA COMPRA MINIMA ES A PARTIR DE 10K, AGRADECEMOS SU PREFERENCIA";
-            label6.Click += label6_Click;
             // 
             // Catalogo
             // 
@@ -289,7 +289,7 @@
             Controls.Add(pictureBox3);
             Controls.Add(pictureBox2);
             Controls.Add(pictureBox1);
-            Controls.Add(button1);
+            Controls.Add(btnRegresar);
             DoubleBuffered = true;
             Margin = new Padding(3, 4, 3, 4);
             Name = "Catalogo";
@@ -306,7 +306,7 @@
 
         #endregion
 
-        private Button button1;
+        private Button btnRegresar;
         private PictureBox pictureBox1;
         private PictureBox pictureBox2;
         private PictureBox pictureBox3;

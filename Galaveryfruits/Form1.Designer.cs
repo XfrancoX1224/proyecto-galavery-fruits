@@ -29,238 +29,271 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
-            dataGridView1 = new DataGridView();
-            Fruta = new DataGridViewTextBoxColumn();
-            Exportadora = new DataGridViewTextBoxColumn();
-            Cantidad = new DataGridViewTextBoxColumn();
-            Precio = new DataGridViewTextBoxColumn();
-            Total = new DataGridViewTextBoxColumn();
+            dgvFrutas = new DataGridView();
+            colCodigo = new DataGridViewTextBoxColumn();
+            colFruta = new DataGridViewTextBoxColumn();
+            colExportadora = new DataGridViewTextBoxColumn();
+            colCantidad = new DataGridViewTextBoxColumn();
+            colPrecio = new DataGridViewTextBoxColumn();
+            colIgv = new DataGridViewTextBoxColumn();
+            colTotal = new DataGridViewTextBoxColumn();
             label1 = new Label();
-            label2 = new Label();
-            label3 = new Label();
-            label4 = new Label();
+            lblNombre = new Label();
+            lblExportadora = new Label();
             label5 = new Label();
-            label6 = new Label();
-            comboBox1 = new ComboBox();
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
-            textBox3 = new TextBox();
-            textBox4 = new TextBox();
-            label7 = new Label();
-            button1 = new Button();
-            button2 = new Button();
-            button3 = new Button();
+            lblPrecio = new Label();
+            txtCodigo = new TextBox();
+            txtCantidad = new TextBox();
+            btnCargar = new Button();
+            btnLimpiar = new Button();
+            btnSalir = new Button();
             pictureBox1 = new PictureBox();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            lblTotal = new Label();
+            lblCodigo = new Label();
+            lblIgv = new Label();
+            btnBuscar = new Button();
+            btnCatalogo = new Button();
+            btnCargarTotal = new Button();
+            ((System.ComponentModel.ISupportInitialize)dgvFrutas).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
-            // dataGridView1
+            // dgvFrutas
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Fruta, Exportadora, Cantidad, Precio, Total });
-            dataGridView1.Location = new Point(477, 184);
-            dataGridView1.Margin = new Padding(3, 4, 3, 4);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(554, 253);
-            dataGridView1.TabIndex = 0;
-            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
+            dgvFrutas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvFrutas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvFrutas.Columns.AddRange(new DataGridViewColumn[] { colCodigo, colFruta, colExportadora, colCantidad, colPrecio, colIgv, colTotal });
+            dgvFrutas.Location = new Point(366, 117);
+            dgvFrutas.Margin = new Padding(3, 4, 3, 4);
+            dgvFrutas.Name = "dgvFrutas";
+            dgvFrutas.RowHeadersWidth = 51;
+            dgvFrutas.Size = new Size(693, 253);
+            dgvFrutas.TabIndex = 0;
             // 
-            // Fruta
+            // colCodigo
             // 
-            Fruta.HeaderText = "Fruta";
-            Fruta.MinimumWidth = 6;
-            Fruta.Name = "Fruta";
-            Fruta.Width = 125;
+            colCodigo.HeaderText = "Código";
+            colCodigo.MinimumWidth = 6;
+            colCodigo.Name = "colCodigo";
             // 
-            // Exportadora
+            // colFruta
             // 
-            Exportadora.HeaderText = "Exportadora";
-            Exportadora.MinimumWidth = 6;
-            Exportadora.Name = "Exportadora";
-            Exportadora.Width = 125;
+            colFruta.HeaderText = "Fruta";
+            colFruta.MinimumWidth = 6;
+            colFruta.Name = "colFruta";
             // 
-            // Cantidad
+            // colExportadora
             // 
-            Cantidad.HeaderText = "Cantidad (Kg)";
-            Cantidad.MinimumWidth = 6;
-            Cantidad.Name = "Cantidad";
-            Cantidad.Width = 125;
+            colExportadora.HeaderText = "Exportadora";
+            colExportadora.MinimumWidth = 6;
+            colExportadora.Name = "colExportadora";
             // 
-            // Precio
+            // colCantidad
             // 
-            Precio.HeaderText = "Precio/Kg (S/)";
-            Precio.MinimumWidth = 6;
-            Precio.Name = "Precio";
-            Precio.Width = 125;
+            colCantidad.HeaderText = "Cantidad (Kg)";
+            colCantidad.MinimumWidth = 6;
+            colCantidad.Name = "colCantidad";
             // 
-            // Total
+            // colPrecio
             // 
-            Total.HeaderText = "Total (S/)";
-            Total.MinimumWidth = 6;
-            Total.Name = "Total";
-            Total.Width = 125;
+            colPrecio.HeaderText = "Precio/Kg (S/)";
+            colPrecio.MinimumWidth = 6;
+            colPrecio.Name = "colPrecio";
+            // 
+            // colIgv
+            // 
+            colIgv.HeaderText = "Igv";
+            colIgv.MinimumWidth = 6;
+            colIgv.Name = "colIgv";
+            // 
+            // colTotal
+            // 
+            colTotal.HeaderText = "Total (S/)";
+            colTotal.MinimumWidth = 6;
+            colTotal.Name = "colTotal";
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(241, 47);
+            label1.Font = new Font("Segoe UI", 36F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.Location = new Point(221, 12);
             label1.Name = "label1";
-            label1.Size = new Size(710, 54);
+            label1.Size = new Size(523, 81);
             label1.TabIndex = 1;
-            label1.Text = "   Galavery Fruits  Registro De Frutas";
-            label1.Click += label1_Click;
+            label1.Text = "   Galavery Fruits ";
             // 
-            // label2
+            // lblNombre
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label2.Location = new Point(54, 189);
-            label2.Name = "label2";
-            label2.Size = new Size(181, 28);
-            label2.TabIndex = 2;
-            label2.Text = "Registro Del Lote:";
+            lblNombre.AutoSize = true;
+            lblNombre.Font = new Font("Lucida Fax", 16.2F, FontStyle.Bold);
+            lblNombre.Location = new Point(27, 401);
+            lblNombre.Name = "lblNombre";
+            lblNombre.Size = new Size(321, 32);
+            lblNombre.TabIndex = 3;
+            lblNombre.Text = "Nombre De La Fruta:";
             // 
-            // label3
+            // lblExportadora
             // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label3.Location = new Point(54, 241);
-            label3.Name = "label3";
-            label3.Size = new Size(208, 28);
-            label3.TabIndex = 3;
-            label3.Text = "Nombre De La Fruta:";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label4.Location = new Point(54, 298);
-            label4.Name = "label4";
-            label4.Size = new Size(220, 28);
-            label4.TabIndex = 4;
-            label4.Text = "Empresa Exportadora:";
+            lblExportadora.AutoSize = true;
+            lblExportadora.Font = new Font("Lucida Fax", 16.2F, FontStyle.Bold);
+            lblExportadora.Location = new Point(27, 465);
+            lblExportadora.Name = "lblExportadora";
+            lblExportadora.Size = new Size(341, 32);
+            lblExportadora.TabIndex = 4;
+            lblExportadora.Text = "Empresa Exportadora:";
             // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label5.Location = new Point(54, 353);
+            label5.Font = new Font("Lucida Fax", 16.2F, FontStyle.Bold);
+            label5.Location = new Point(421, 415);
             label5.Name = "label5";
-            label5.Size = new Size(146, 28);
+            label5.Size = new Size(224, 32);
             label5.TabIndex = 5;
             label5.Text = "Cantidad (Kg):";
             // 
-            // label6
+            // lblPrecio
             // 
-            label6.AutoSize = true;
-            label6.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label6.Location = new Point(54, 409);
-            label6.Name = "label6";
-            label6.Size = new Size(153, 28);
-            label6.TabIndex = 6;
-            label6.Text = "Precio Por (S/):";
+            lblPrecio.AutoSize = true;
+            lblPrecio.Font = new Font("Lucida Fax", 16.2F, FontStyle.Bold);
+            lblPrecio.Location = new Point(27, 526);
+            lblPrecio.Name = "lblPrecio";
+            lblPrecio.Size = new Size(286, 32);
+            lblPrecio.TabIndex = 6;
+            lblPrecio.Text = "Precio Por KG (S/):";
             // 
-            // comboBox1
+            // txtCodigo
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "Arandanos", "Pitahaya", "Mango", "Palta" });
-            comboBox1.Location = new Point(241, 193);
-            comboBox1.Margin = new Padding(3, 4, 3, 4);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(212, 28);
-            comboBox1.TabIndex = 7;
+            txtCodigo.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtCodigo.Location = new Point(187, 247);
+            txtCodigo.Margin = new Padding(3, 4, 3, 4);
+            txtCodigo.Name = "txtCodigo";
+            txtCodigo.Size = new Size(161, 34);
+            txtCodigo.TabIndex = 8;
             // 
-            // textBox1
+            // txtCantidad
             // 
-            textBox1.Location = new Point(250, 244);
-            textBox1.Margin = new Padding(3, 4, 3, 4);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(203, 27);
-            textBox1.TabIndex = 8;
+            txtCantidad.Font = new Font("Lucida Fax", 16.2F, FontStyle.Bold);
+            txtCantidad.Location = new Point(675, 412);
+            txtCantidad.Margin = new Padding(3, 4, 3, 4);
+            txtCantidad.Name = "txtCantidad";
+            txtCantidad.Size = new Size(132, 39);
+            txtCantidad.TabIndex = 10;
             // 
-            // textBox2
+            // btnCargar
             // 
-            textBox2.Location = new Point(263, 296);
-            textBox2.Margin = new Padding(3, 4, 3, 4);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(190, 27);
-            textBox2.TabIndex = 9;
+            btnCargar.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
+            btnCargar.ForeColor = Color.DarkOliveGreen;
+            btnCargar.Location = new Point(39, 154);
+            btnCargar.Margin = new Padding(3, 4, 3, 4);
+            btnCargar.Name = "btnCargar";
+            btnCargar.Size = new Size(300, 63);
+            btnCargar.TabIndex = 13;
+            btnCargar.Text = "Cargar";
+            btnCargar.UseVisualStyleBackColor = true;
+            btnCargar.Click += btnCargar_Click;
             // 
-            // textBox3
+            // btnLimpiar
             // 
-            textBox3.Location = new Point(196, 356);
-            textBox3.Margin = new Padding(3, 4, 3, 4);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(257, 27);
-            textBox3.TabIndex = 10;
+            btnLimpiar.BackColor = SystemColors.ButtonHighlight;
+            btnLimpiar.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
+            btnLimpiar.ForeColor = Color.Black;
+            btnLimpiar.Location = new Point(890, 429);
+            btnLimpiar.Margin = new Padding(3, 4, 3, 4);
+            btnLimpiar.Name = "btnLimpiar";
+            btnLimpiar.Size = new Size(159, 84);
+            btnLimpiar.TabIndex = 14;
+            btnLimpiar.Text = "Limpiar";
+            btnLimpiar.UseVisualStyleBackColor = false;
             // 
-            // textBox4
+            // btnSalir
             // 
-            textBox4.Location = new Point(202, 412);
-            textBox4.Margin = new Padding(3, 4, 3, 4);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(251, 27);
-            textBox4.TabIndex = 11;
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.Location = new Point(590, 577);
-            label7.Name = "label7";
-            label7.Size = new Size(248, 46);
-            label7.TabIndex = 12;
-            label7.Text = "Total Del Lote:";
-            // 
-            // button1
-            // 
-            button1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
-            button1.ForeColor = Color.Black;
-            button1.Location = new Point(129, 481);
-            button1.Margin = new Padding(3, 4, 3, 4);
-            button1.Name = "button1";
-            button1.Size = new Size(138, 63);
-            button1.TabIndex = 13;
-            button1.Text = "Registrar";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            button2.BackColor = SystemColors.ButtonHighlight;
-            button2.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
-            button2.ForeColor = Color.Black;
-            button2.Location = new Point(477, 481);
-            button2.Margin = new Padding(3, 4, 3, 4);
-            button2.Name = "button2";
-            button2.Size = new Size(138, 63);
-            button2.TabIndex = 14;
-            button2.Text = "Limpiar";
-            button2.UseVisualStyleBackColor = false;
-            // 
-            // button3
-            // 
-            button3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
-            button3.ForeColor = Color.Black;
-            button3.Location = new Point(837, 481);
-            button3.Margin = new Padding(3, 4, 3, 4);
-            button3.Name = "button3";
-            button3.Size = new Size(138, 63);
-            button3.TabIndex = 15;
-            button3.Text = "Salir";
-            button3.UseVisualStyleBackColor = true;
+            btnSalir.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
+            btnSalir.ForeColor = Color.Black;
+            btnSalir.Location = new Point(890, 550);
+            btnSalir.Margin = new Padding(3, 4, 3, 4);
+            btnSalir.Name = "btnSalir";
+            btnSalir.Size = new Size(159, 84);
+            btnSalir.TabIndex = 15;
+            btnSalir.Text = "Salir";
+            btnSalir.UseVisualStyleBackColor = true;
             // 
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(75, 12);
+            pictureBox1.Location = new Point(35, 12);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(150, 125);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 16;
             pictureBox1.TabStop = false;
+            // 
+            // lblTotal
+            // 
+            lblTotal.AutoSize = true;
+            lblTotal.Font = new Font("Lucida Fax", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotal.Location = new Point(515, 563);
+            lblTotal.Name = "lblTotal";
+            lblTotal.Size = new Size(130, 46);
+            lblTotal.TabIndex = 17;
+            lblTotal.Text = "Total";
+            // 
+            // lblCodigo
+            // 
+            lblCodigo.AutoSize = true;
+            lblCodigo.Font = new Font("Lucida Fax", 16.2F, FontStyle.Bold);
+            lblCodigo.Location = new Point(27, 338);
+            lblCodigo.Name = "lblCodigo";
+            lblCodigo.Size = new Size(250, 32);
+            lblCodigo.TabIndex = 18;
+            lblCodigo.Text = "Código de Fruta";
+            // 
+            // lblIgv
+            // 
+            lblIgv.AutoSize = true;
+            lblIgv.Font = new Font("Lucida Fax", 16.2F, FontStyle.Bold);
+            lblIgv.Location = new Point(27, 590);
+            lblIgv.Name = "lblIgv";
+            lblIgv.Size = new Size(158, 32);
+            lblIgv.TabIndex = 19;
+            lblIgv.Text = "Igv (18%):";
+            // 
+            // btnBuscar
+            // 
+            btnBuscar.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
+            btnBuscar.ForeColor = Color.DarkOliveGreen;
+            btnBuscar.Location = new Point(39, 234);
+            btnBuscar.Margin = new Padding(3, 4, 3, 4);
+            btnBuscar.Name = "btnBuscar";
+            btnBuscar.Size = new Size(133, 63);
+            btnBuscar.TabIndex = 20;
+            btnBuscar.Text = "Buscar";
+            btnBuscar.UseVisualStyleBackColor = true;
+            // 
+            // btnCatalogo
+            // 
+            btnCatalogo.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
+            btnCatalogo.ForeColor = Color.DarkOliveGreen;
+            btnCatalogo.Location = new Point(784, 30);
+            btnCatalogo.Margin = new Padding(3, 4, 3, 4);
+            btnCatalogo.Name = "btnCatalogo";
+            btnCatalogo.Size = new Size(249, 63);
+            btnCatalogo.TabIndex = 21;
+            btnCatalogo.Text = "Catalogo";
+            btnCatalogo.UseVisualStyleBackColor = true;
+            btnCatalogo.Click += btnCatalogo_Click;
+            // 
+            // btnCargarTotal
+            // 
+            btnCargarTotal.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
+            btnCargarTotal.ForeColor = Color.DarkOliveGreen;
+            btnCargarTotal.Location = new Point(474, 476);
+            btnCargarTotal.Margin = new Padding(3, 4, 3, 4);
+            btnCargarTotal.Name = "btnCargarTotal";
+            btnCargarTotal.Size = new Size(249, 63);
+            btnCargarTotal.TabIndex = 22;
+            btnCargarTotal.Text = "Cargar Total";
+            btnCargarTotal.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
@@ -269,29 +302,30 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Zoom;
             ClientSize = new Size(1071, 660);
+            Controls.Add(btnCargarTotal);
+            Controls.Add(btnCatalogo);
+            Controls.Add(btnBuscar);
+            Controls.Add(lblIgv);
+            Controls.Add(lblCodigo);
+            Controls.Add(lblTotal);
             Controls.Add(pictureBox1);
-            Controls.Add(button3);
-            Controls.Add(button2);
-            Controls.Add(button1);
-            Controls.Add(label7);
-            Controls.Add(textBox4);
-            Controls.Add(textBox3);
-            Controls.Add(textBox2);
-            Controls.Add(textBox1);
-            Controls.Add(comboBox1);
-            Controls.Add(label6);
+            Controls.Add(btnSalir);
+            Controls.Add(btnLimpiar);
+            Controls.Add(btnCargar);
+            Controls.Add(txtCantidad);
+            Controls.Add(txtCodigo);
+            Controls.Add(lblPrecio);
             Controls.Add(label5);
-            Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(label2);
+            Controls.Add(lblExportadora);
+            Controls.Add(lblNombre);
             Controls.Add(label1);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvFrutas);
             DoubleBuffered = true;
             ForeColor = Color.DarkOliveGreen;
             Name = "Form1";
             Text = "Form1";
             TransparencyKey = Color.Lime;
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvFrutas).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -299,27 +333,33 @@
 
         #endregion
 
-        private DataGridView dataGridView1;
+        private DataGridView dgvFrutas;
         private Label label1;
-        private Label label2;
-        private Label label3;
-        private Label label4;
+        private Label lblNombre;
+        private Label lblExportadora;
         private Label label5;
-        private Label label6;
+        private Label lblPrecio;
         private ComboBox comboBox1;
-        private TextBox textBox1;
+        private TextBox txtCodigo;
         private TextBox textBox2;
-        private DataGridViewTextBoxColumn Fruta;
-        private DataGridViewTextBoxColumn Exportadora;
-        private DataGridViewTextBoxColumn Cantidad;
-        private DataGridViewTextBoxColumn Precio;
-        private DataGridViewTextBoxColumn Total;
-        private TextBox textBox3;
+        private TextBox txtCantidad;
         private TextBox textBox4;
-        private Label label7;
-        private Button button1;
-        private Button button2;
-        private Button button3;
+        private Button btnCargar;
+        private Button btnLimpiar;
+        private Button btnSalir;
         private PictureBox pictureBox1;
+        private Label lblTotal;
+        private Label lblCodigo;
+        private Label lblIgv;
+        private DataGridViewTextBoxColumn colCodigo;
+        private DataGridViewTextBoxColumn colFruta;
+        private DataGridViewTextBoxColumn colExportadora;
+        private DataGridViewTextBoxColumn colCantidad;
+        private DataGridViewTextBoxColumn colPrecio;
+        private DataGridViewTextBoxColumn colIgv;
+        private DataGridViewTextBoxColumn colTotal;
+        private Button btnBuscar;
+        private Button btnCatalogo;
+        private Button btnCargarTotal;
     }
 }

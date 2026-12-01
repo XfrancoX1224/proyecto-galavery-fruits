@@ -29,22 +29,24 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(InicioSesion));
-            label1 = new Label();
+            j = new Label();
             label2 = new Label();
-            button1 = new Button();
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
+            btnIniciar = new Button();
+            txtNombre = new TextBox();
+            txtContrasena = new TextBox();
+            label3 = new Label();
+            btnRegistrar = new Button();
             SuspendLayout();
             // 
-            // label1
+            // j
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold);
-            label1.Location = new Point(169, 87);
-            label1.Name = "label1";
-            label1.Size = new Size(197, 32);
-            label1.TabIndex = 0;
-            label1.Text = "Inicio De Sesion";
+            j.AutoSize = true;
+            j.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold);
+            j.Location = new Point(169, 87);
+            j.Name = "j";
+            j.Size = new Size(229, 32);
+            j.TabIndex = 0;
+            j.Text = "Ingrese su nombre";
             // 
             // label2
             // 
@@ -56,32 +58,56 @@
             label2.TabIndex = 1;
             label2.Text = "Ingrese Su Contraseña";
             // 
-            // button1
+            // btnIniciar
             // 
-            button1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.Location = new Point(386, 213);
-            button1.Margin = new Padding(3, 4, 3, 4);
-            button1.Name = "button1";
-            button1.Size = new Size(159, 69);
-            button1.TabIndex = 2;
-            button1.Text = "Iniciar";
-            button1.UseVisualStyleBackColor = true;
+            btnIniciar.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnIniciar.Location = new Point(247, 230);
+            btnIniciar.Margin = new Padding(3, 4, 3, 4);
+            btnIniciar.Name = "btnIniciar";
+            btnIniciar.Size = new Size(159, 69);
+            btnIniciar.TabIndex = 2;
+            btnIniciar.Text = "Iniciar";
+            btnIniciar.UseVisualStyleBackColor = true;
+            btnIniciar.Click += btnIniciar_Click;
             // 
-            // textBox1
+            // txtNombre
             // 
-            textBox1.Location = new Point(386, 87);
-            textBox1.Margin = new Padding(3, 4, 3, 4);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(329, 27);
-            textBox1.TabIndex = 3;
+            txtNombre.Location = new Point(486, 87);
+            txtNombre.Margin = new Padding(3, 4, 3, 4);
+            txtNombre.Name = "txtNombre";
+            txtNombre.Size = new Size(259, 27);
+            txtNombre.TabIndex = 3;
             // 
-            // textBox2
+            // txtContrasena
             // 
-            textBox2.Location = new Point(456, 146);
-            textBox2.Margin = new Padding(3, 4, 3, 4);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(259, 27);
-            textBox2.TabIndex = 4;
+            txtContrasena.Location = new Point(486, 146);
+            txtContrasena.Margin = new Padding(3, 4, 3, 4);
+            txtContrasena.Name = "txtContrasena";
+            txtContrasena.Size = new Size(259, 27);
+            txtContrasena.TabIndex = 4;
+            txtContrasena.UseSystemPasswordChar = true;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold);
+            label3.Location = new Point(247, 18);
+            label3.Name = "label3";
+            label3.Size = new Size(444, 32);
+            label3.TabIndex = 5;
+            label3.Text = "Inicio de sesion y Registro de Usuario";
+            // 
+            // btnRegistrar
+            // 
+            btnRegistrar.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRegistrar.Location = new Point(560, 230);
+            btnRegistrar.Margin = new Padding(3, 4, 3, 4);
+            btnRegistrar.Name = "btnRegistrar";
+            btnRegistrar.Size = new Size(159, 69);
+            btnRegistrar.TabIndex = 6;
+            btnRegistrar.Text = "Registrar";
+            btnRegistrar.UseVisualStyleBackColor = true;
+            btnRegistrar.Click += btnRegistrar_Click;
             // 
             // InicioSesion
             // 
@@ -90,25 +116,28 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Zoom;
             ClientSize = new Size(944, 359);
-            Controls.Add(textBox2);
-            Controls.Add(textBox1);
-            Controls.Add(button1);
+            Controls.Add(btnRegistrar);
+            Controls.Add(label3);
+            Controls.Add(txtContrasena);
+            Controls.Add(txtNombre);
+            Controls.Add(btnIniciar);
             Controls.Add(label2);
-            Controls.Add(label1);
+            Controls.Add(j);
             Margin = new Padding(3, 4, 3, 4);
             Name = "InicioSesion";
             Text = "InicioSesion";
-            Load += InicioSesion_Load;
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label label1;
+        private Label j;
         private Label label2;
-        private Button button1;
-        private TextBox textBox1;
-        private TextBox textBox2;
+        private Button btnIniciar;
+        private TextBox txtNombre;
+        private TextBox txtContrasena;
+        private Label label3;
+        private Button btnRegistrar;
     }
 }

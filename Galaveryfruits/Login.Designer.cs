@@ -30,17 +30,17 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Login));
             menuStrip1 = new MenuStrip();
-            ingresarToolStripMenuItem = new ToolStripMenuItem();
-            iniciarSesionToolStripMenuItem = new ToolStripMenuItem();
-            ingresarToolStripMenuItem1 = new ToolStripMenuItem();
-            salirToolStripMenuItem = new ToolStripMenuItem();
+            tsmIngresar = new ToolStripMenuItem();
+            tsmIniciarSesion = new ToolStripMenuItem();
+            tsmRegistrarse = new ToolStripMenuItem();
+            tsmSalir = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
             // 
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { ingresarToolStripMenuItem, salirToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { tsmIngresar, tsmSalir });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Padding = new Padding(7, 3, 0, 3);
@@ -48,31 +48,33 @@
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
-            // ingresarToolStripMenuItem
+            // tsmIngresar
             // 
-            ingresarToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { iniciarSesionToolStripMenuItem, ingresarToolStripMenuItem1 });
-            ingresarToolStripMenuItem.Name = "ingresarToolStripMenuItem";
-            ingresarToolStripMenuItem.Size = new Size(76, 24);
-            ingresarToolStripMenuItem.Text = "Ingresar";
+            tsmIngresar.DropDownItems.AddRange(new ToolStripItem[] { tsmIniciarSesion, tsmRegistrarse });
+            tsmIngresar.Name = "tsmIngresar";
+            tsmIngresar.Size = new Size(76, 24);
+            tsmIngresar.Text = "Ingresar";
             // 
-            // iniciarSesionToolStripMenuItem
+            // tsmIniciarSesion
             // 
-            iniciarSesionToolStripMenuItem.Name = "iniciarSesionToolStripMenuItem";
-            iniciarSesionToolStripMenuItem.Size = new Size(224, 26);
-            iniciarSesionToolStripMenuItem.Text = "Iniciar Sesion";
+            tsmIniciarSesion.Name = "tsmIniciarSesion";
+            tsmIniciarSesion.Size = new Size(179, 26);
+            tsmIniciarSesion.Text = "Iniciar Sesion";
+            tsmIniciarSesion.Click += tsmIniciarSesion_Click;
             // 
-            // ingresarToolStripMenuItem1
+            // tsmRegistrarse
             // 
-            ingresarToolStripMenuItem1.Name = "ingresarToolStripMenuItem1";
-            ingresarToolStripMenuItem1.Size = new Size(224, 26);
-            ingresarToolStripMenuItem1.Text = "Registrarse";
-            ingresarToolStripMenuItem1.Click += ingresarToolStripMenuItem1_Click;
+            tsmRegistrarse.Name = "tsmRegistrarse";
+            tsmRegistrarse.Size = new Size(179, 26);
+            tsmRegistrarse.Text = "Registrarse";
+            tsmRegistrarse.Click += tsmIniciarSesion_Click;
             // 
-            // salirToolStripMenuItem
+            // tsmSalir
             // 
-            salirToolStripMenuItem.Name = "salirToolStripMenuItem";
-            salirToolStripMenuItem.Size = new Size(52, 24);
-            salirToolStripMenuItem.Text = "Salir";
+            tsmSalir.Name = "tsmSalir";
+            tsmSalir.Size = new Size(52, 24);
+            tsmSalir.Text = "Salir";
+            tsmSalir.Click += tsmSalir_Click;
             // 
             // Login
             // 
@@ -95,9 +97,9 @@
         #endregion
 
         private MenuStrip menuStrip1;
-        private ToolStripMenuItem ingresarToolStripMenuItem;
-        private ToolStripMenuItem iniciarSesionToolStripMenuItem;
-        private ToolStripMenuItem ingresarToolStripMenuItem1;
-        private ToolStripMenuItem salirToolStripMenuItem;
+        private ToolStripMenuItem tsmIngresar;
+        private ToolStripMenuItem tsmIniciarSesion;
+        private ToolStripMenuItem tsmRegistrarse;
+        private ToolStripMenuItem tsmSalir;
     }
 }
